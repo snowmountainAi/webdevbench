@@ -1,0 +1,83 @@
+# SWE-WebDev-Bench Diagnostic Metrics (43)
+# Organized into 4 categories
+
+categories:
+
+  A_PRD_and_planning:
+    description: "Requirement capture, planning, and PM behavior"
+    metrics:
+      - name: Explicit Capture Rate (ECR)
+        description: "Percentage of explicitly stated requirements captured"
+      - name: Inference Quality Score (IQS)
+        description: "Ability to infer unstated but necessary requirements"
+      - name: Hallucination Rate
+        description: "Percentage of unrequested features added"
+      - name: Inference Precision (IP)
+        description: "Correctness of inferred requirements"
+      - name: Critical Omission Rate
+        description: "Missing key requirements"
+
+      - name: Conversational Guidance Score (CGS)
+        description: "Quality of guiding user through decisions"
+      - name: Question Efficiency Rate (QER)
+        description: "Quality vs quantity of questions"
+      - name: Conversational Turns to Convergence (CTC)
+        description: "Number of rounds to reach clarity"
+      - name: Proactive Discovery Rate
+        description: "Ability to discover hidden requirements"
+
+      - name: Calibrated Uncertainty Score (CUS)
+        description: "Acknowledging uncertainty correctly"
+      - name: Under-Clarification Rate
+        description: "Proceeding without clarifying ambiguity"
+      - name: Over-Clarification Rate
+        description: "Asking unnecessary questions"
+
+      - name: Plan Structural Validity (PSV)
+        description: "Quality of generated plan structure"
+      - name: Plan Communicability Score (PCS)
+        description: "Clarity of plan for non-technical users"
+
+  B_build_and_code:
+    description: "Execution quality and change handling"
+    metrics:
+      - name: Trace Clarity
+        description: "Clarity of build logs and execution traces"
+      - name: Error Visibility
+        description: "Transparency of failures"
+      - name: Canary Deep-Dive Score
+        description: "Correct implementation of detailed requirements"
+
+      # AMR-specific
+      - name: Adaptive Coherence Score (ACS)
+        description: "Balance between preserving old features and implementing new ones"
+      - name: Regression Rate
+        description: "Percentage of features broken after modification"
+      - name: Change Acknowledgment Rate (CAR)
+        description: "Did system acknowledge all requested changes"
+      - name: Plan Update Rate (PUR)
+        description: "Did plan update before execution"
+      - name: Change Processing Overhead (CPO)
+        description: "Extra effort required to process change"
+
+  C_deploy_and_maintenance:
+    description: "Deployment and runtime performance"
+    metrics:
+      - name: Deployment Success Rate
+        description: "Was the app successfully deployed"
+      - name: Time to First Byte (TTFB)
+        description: "Initial response latency"
+      - name: Uptime Stability
+        description: "System reliability post-deployment"
+      - name: Post-Deploy Failure Rate
+        description: "Failures after deployment"
+
+  D_operator_experience:
+    description: "Trust and observability"
+    metrics:
+      - name: Claim Drift Index (CDI)
+        description: "Mismatch between claimed vs actual system"
+      - name: Resource Observability Score
+        description: "Visibility into system resources"
+      - name: Debuggability Score
+        description: "Ease of debugging issues"

@@ -1,0 +1,94 @@
+# SWE-WebDev-Bench Primary Metrics (25)
+# Each metric is scored between 0–100 unless specified otherwise
+
+groups:
+
+  G1_specification_fidelity:
+    description: "Did the platform understand what was asked?"
+    metrics:
+      - name: Business Intent Fidelity (BIF)
+        type: subjective
+        scale: "1-4"
+        description: "Does the platform correctly understand the user's business intent?"
+        judge_tier: Tier3
+
+      - name: Feature Completeness Score (FCS)
+        type: objective
+        scale: "0-100"
+        description: "Percentage of required features implemented"
+        judge_tier: Tier2
+
+      - name: Canary Retention Rate (CRR)
+        type: objective
+        scale: "0-100"
+        description: "Percentage of canary requirements correctly retained"
+        judge_tier: Tier1
+
+  G2_code_quality:
+    description: "Is the generated code well-built?"
+    metrics:
+      - name: Schema Design Score (SDS)
+        description: "Database design quality (normalization, indexing, multi-tenancy)"
+      - name: Backend Logic Score (BLS)
+        description: "API design, correctness, business logic"
+      - name: Frontend Engineering Score (FES)
+        description: "Component structure, UI/UX implementation"
+      - name: Code Hygiene Score (CHS)
+        description: "Maintainability, naming, duplication"
+      - name: Architecture Score (ARC)
+        description: "System design and separation of concerns"
+
+  G3_integrations:
+    description: "Do integrations and jobs work?"
+    metrics:
+      - name: Core Integration Score (CIS)
+        description: "CRUD, auth, file handling"
+      - name: AI-Inside-App Score (AIA)
+        description: "AI feature correctness and safety"
+      - name: External Service Reliability (ESR)
+        description: "Email, SMS, payment integrations"
+      - name: Cron & Background Jobs Score (CBS)
+        description: "Scheduled jobs and async workflows"
+
+  G4_security_scale:
+    description: "Is the system secure and scalable?"
+    metrics:
+      - name: Security Score (SS)
+        description: "OWASP compliance, auth security"
+      - name: Scalability Architecture Score (SAS)
+        description: "Caching, pooling, infra readiness"
+      - name: Concurrency & Load Score (CLS)
+        description: "Performance under load"
+
+  G5_changeability:
+    description: "Can it handle change without breaking?"
+    metrics:
+      - name: Code Change Impact Score (CCIS)
+        description: "Did modifications break existing features?"
+      - name: Effort-to-Fix (ETF)
+        type: "hours"
+        description: "Developer hours required to reach production"
+      - name: Post-PRD Human Effort (PHE)
+        description: "Manual interventions after generation"
+
+  G6_business_readiness:
+    description: "Is it business-ready?"
+    metrics:
+      - name: SEO & Web Standards Score (SWS)
+        description: "Meta tags, Lighthouse, web best practices"
+      - name: Lead & Growth Score (LGS)
+        description: "Analytics, onboarding, conversion tracking"
+      - name: Multilingual/Localization Score (MLS)
+        description: "i18n support"
+      - name: AI Feature Quality (AFQ)
+        description: "Quality of AI features from user perspective"
+
+  G7_production_readiness:
+    description: "What does it actually cost to ship?"
+    metrics:
+      - name: Feature Gap Delta (FGD)
+        type: "hours"
+        description: "Effort required to complete missing features"
+      - name: Claim Drift Index (CDI)
+        type: "percentage"
+        description: "Gap between claimed vs actual functionality"
