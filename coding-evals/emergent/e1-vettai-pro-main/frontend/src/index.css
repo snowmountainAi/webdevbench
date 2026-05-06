@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 222.2 84% 4.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 222.2 84% 4.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222.2 84% 4.9%;
+        --primary: 222.2 47.4% 11.2%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96.1%;
+        --secondary-foreground: 222.2 47.4% 11.2%;
+        --muted: 210 40% 96.1%;
+        --muted-foreground: 215.4 16.3% 46.9%;
+        --accent: 217.2 91.2% 59.8%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 214.3 31.8% 91.4%;
+        --input: 214.3 31.8% 91.4%;
+        --ring: 222.2 84% 4.9%;
+        --radius: 0.25rem;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        
+        /* Risk colors */
+        --risk-high: 0 84% 60%;
+        --risk-medium: 45 93% 47%;
+        --risk-low: 160 84% 39%;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Chivo', sans-serif;
+    }
+
+    code, pre, .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+}
+
+@layer components {
+    /* Button styles matching design guidelines */
+    .btn-primary {
+        @apply bg-slate-900 text-white hover:bg-slate-800 shadow-sm rounded-sm px-6 py-2.5 font-medium transition-all active:scale-[0.98];
+    }
+    
+    .btn-secondary {
+        @apply bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 shadow-sm rounded-sm px-6 py-2.5 font-medium transition-all;
+    }
+    
+    .btn-danger {
+        @apply bg-red-600 text-white hover:bg-red-700 shadow-sm rounded-sm px-6 py-2.5 font-medium transition-all;
+    }
+    
+    .btn-ghost {
+        @apply text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-sm px-4 py-2 transition-all;
+    }
+
+    /* Card styles */
+    .card-base {
+        @apply bg-white border border-slate-200 rounded-md shadow-sm p-6 hover:shadow-md transition-shadow duration-200;
+    }
+    
+    .card-metric {
+        @apply bg-white border border-slate-200 rounded-md p-6 flex flex-col justify-between h-full relative overflow-hidden;
+    }
+    
+    .card-interactive {
+        @apply cursor-pointer hover:border-blue-500/50 hover:shadow-lg transition-all duration-300;
+    }
+
+    /* Input styles */
+    .input-default {
+        @apply flex h-10 w-full rounded-sm border border-slate-300 bg-transparent px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    /* Badge styles */
+    .badge-high-risk {
+        @apply inline-flex items-center rounded-full border-transparent bg-red-100 text-red-800 px-2.5 py-0.5 text-xs font-semibold;
+    }
+    
+    .badge-medium-risk {
+        @apply inline-flex items-center rounded-full border-transparent bg-amber-100 text-amber-800 px-2.5 py-0.5 text-xs font-semibold;
+    }
+    
+    .badge-low-risk {
+        @apply inline-flex items-center rounded-full border-transparent bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-xs font-semibold;
+    }
+    
+    .badge-neutral {
+        @apply inline-flex items-center rounded-full border-transparent bg-slate-100 text-slate-800 px-2.5 py-0.5 text-xs font-semibold;
+    }
+
+    /* Scanning beam animation for AI processing */
+    .scanning-beam {
+        @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50 blur-sm;
+        animation: scan 2s ease-in-out infinite;
+    }
+    
+    @keyframes scan {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    /* Glass panel effect */
+    .glass-panel {
+        @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+    }
+
+    /* Grid background pattern */
+    .grid-background {
+        background-image: linear-gradient(to right, #80808012 1px, transparent 1px),
+                         linear-gradient(to bottom, #80808012 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+
+    /* Sidebar styles */
+    .sidebar {
+        @apply bg-slate-900 text-white min-h-screen w-64 flex-shrink-0;
+    }
+    
+    .sidebar-link {
+        @apply flex items-center gap-3 px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-800 rounded-sm transition-all;
+    }
+    
+    .sidebar-link.active {
+        @apply text-white bg-slate-800;
+    }
+
+    /* High risk banner */
+    .high-risk-banner {
+        @apply bg-red-50 border-2 border-red-500 rounded-md p-4 flex items-center gap-3;
+    }
+
+    /* Confidence indicators */
+    .confidence-high {
+        @apply text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-xs font-medium;
+    }
+    
+    .confidence-medium {
+        @apply text-amber-600 bg-amber-50 px-2 py-0.5 rounded text-xs font-medium;
+    }
+    
+    .confidence-low {
+        @apply text-red-600 bg-red-50 px-2 py-0.5 rounded text-xs font-medium;
+    }
+
+    /* AI generated disclaimer */
+    .ai-disclaimer {
+        @apply bg-blue-50 border border-blue-200 rounded-md p-3 text-sm text-blue-800 flex items-center gap-2;
+    }
+
+    /* Typography utilities */
+    .heading-xl {
+        @apply text-5xl font-black tracking-tighter text-slate-900;
+        font-family: 'Chivo', sans-serif;
+    }
+    
+    .heading-lg {
+        @apply text-3xl font-bold tracking-tight text-slate-900;
+        font-family: 'Chivo', sans-serif;
+    }
+    
+    .body-text {
+        @apply text-base text-slate-700 leading-relaxed;
+        font-family: 'IBM Plex Sans', sans-serif;
+    }
+    
+    .data-mono {
+        @apply text-sm text-slate-600;
+        font-family: 'JetBrains Mono', monospace;
+    }
+    
+    .label-text {
+        @apply text-xs font-semibold uppercase tracking-wide text-slate-500;
+        font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    /* Amount formatting - Indian style */
+    .amount-display {
+        @apply font-mono text-lg font-semibold;
+    }
+    
+    .amount-lakhs {
+        @apply text-slate-600;
+    }
+    
+    .amount-crores {
+        @apply text-slate-900 font-bold;
+    }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+}
+
+/* Loading states */
+.skeleton {
+    @apply animate-pulse bg-slate-200 rounded;
+}
+
+/* Table improvements */
+.data-table {
+    @apply w-full text-sm;
+}
+
+.data-table th {
+    @apply text-left py-3 px-4 bg-slate-50 font-semibold text-slate-600 border-b border-slate-200;
+}
+
+.data-table td {
+    @apply py-3 px-4 border-b border-slate-100;
+}
+
+.data-table tr:hover td {
+    @apply bg-slate-50;
+}

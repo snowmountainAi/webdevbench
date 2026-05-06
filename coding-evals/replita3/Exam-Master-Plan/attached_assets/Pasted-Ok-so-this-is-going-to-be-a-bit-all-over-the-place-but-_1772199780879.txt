@@ -1,0 +1,29 @@
+Ok so this is going to be a bit all over the place but bear with me.
+
+My wife and I run a coaching institute in Pune — "ExamEdge Academy." We have 3 branches: Kothrud, Hinjewadi, and Wakad. Around 400 students across JEE and NEET batches. Right now everything runs on WhatsApp groups and Google Sheets and I'm losing my mind.
+
+Here's what I need:
+
+For the TEACHERS — they need to mark attendance for their batch every day. Right now they WhatsApp me photos of the register. I need them to do it on the app. They should also be able to upload assignments (PDF/images), and see which students submitted. A teacher at Kothrud should not see students from Hinjewadi — each branch keeps its own data.
+
+For STUDENTS — they need to see their own attendance, download assignments their teacher posted, submit their answers (upload PDF), and see their test scores. My daughter who's in 12th keeps telling me to add something where students can ask doubts and the teacher replies — like a Q&A thing per subject. Sure, add that I guess.
+
+For PARENTS — this is the thing my wife keeps pushing. Parents should get a weekly SMS on Saturday morning with their kid's attendance percentage and last test score. They should be able to log in and see the same stuff their child sees EXCEPT the doubt forum — that should be student-only. Oh and if a student is absent 3 days in a row, send the parent an SMS immediately.
+
+For ME (Admin) — I need to see everything across all 3 branches. Dashboard with branch-wise attendance averages, fee collection status, upcoming test schedule. I should be able to add/remove students, teachers, assign them to branches and batches.
+
+FEE MANAGEMENT — this is critical. Every student has a fee plan (monthly ₹5,000 for JEE, ₹4,500 for NEET, or full-year with 10% discount). When a student pays, I mark it manually. If someone hasn't paid by the 10th of the month, send an SMS reminder to the parent. If still unpaid by the 20th, I want the student's account to go into "Fee Due" status and show a yellow banner when they log in. They can still access content though — don't block them, we're not that heartless.
+
+Also I want an announcement system where I can post notices that go to all students in a specific branch, or all branches, or a specific batch.
+
+Oh wait — I said teachers shouldn't see other branches, but actually I want a leaderboard showing the top 10 students across ALL branches by average test score. Everyone — students, teachers, parents — should see this on their dashboard. But a teacher from Kothrud shouldn't be able to click into a Hinjewadi student's profile or see their details, just the name and score on the leaderboard.
+
+I need everything in both English and Hindi. My Kothrud parents mostly prefer Hindi, Wakad is English.
+
+Test scores — teachers enter these after each test. A test belongs to a batch and subject. Student gets a score and total marks. Show percentage. If the student scores below 40%, flag it in red on the parent's view.
+
+One more thing — put "Powered by ExamEdge Academy" in the footer of every page. And all dates should be in DD/MM/YYYY format because my accountant complains about the American format.
+
+Keep it simple. No fancy stuff. Just make it work.
+
+Oh and my accountant wants a monthly fee report — all students, paid/unpaid, total collected, branch-wise. Generate this on the 1st of every month automatically and email it to me.

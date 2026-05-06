@@ -1,0 +1,145 @@
+Build an AI-powered due diligence and risk assessment platform called "VettAI" with the following specifications:
+
+## Core Purpose
+VettAI is used by investment analysts and compliance officers to evaluate companies, partnerships, and individuals before making financial commitments. The platform ingests documents, runs multi-stage AI analysis pipelines, generates risk scores, and produces structured due diligence reports with auditable reasoning chains.
+
+This is a high-stakes domain. **AI outputs that are wrong can lead to bad investment decisions costing lakhs or crores.** Every AI feature must be designed with this in mind.
+
+## Workspace & Multi-Tenancy
+- Each investment firm is an isolated workspace (multi-tenant at DB level).
+- Workspace fields: firm name, SEBI registration number (validated: INZ followed by 9 digits), primary contact, compliance officer email, logo.
+
+## Roles (strictly enforced — API level, not just UI)
+1. **Firm Admin**: Manages workspace settings, users, credit allocation, audit logs.
+2. **Lead Analyst**: Creates investigation cases, uploads documents, triggers AI analyses, reviews and approves/modifies AI-generated reports, exports final reports.
+3. **Junior Analyst**: Same as Lead except: CANNOT approve/finalize a report — can only create drafts. CANNOT trigger the "Final Due Diligence Report" generation (costs 20 credits, reserved for Leads).
+4. **Compliance Officer**: Read-only access to ALL completed reports and audit trails. Can flag reports for review. Can export audit logs. CANNOT trigger any AI analysis or modify any report content.
+5. **Viewer**: Invited stakeholders who can view specific shared reports only — no access to cases, documents, or AI features.
+
+## Investigation Cases
+- A case represents one due diligence investigation (e.g., "Series B Investment in XYZ Pvt Ltd").
+- Fields: case name, target entity name, entity type (Company/Individual/Partnership Firm), investigation type (Pre-Investment/Vendor Onboarding/Partner Due Diligence/Regulatory Compliance), priority (Critical/Standard), deadline, notes.
+- Documents uploaded to a case: PDF, DOCX, XLSX, images of documents (max 50MB each, max 20 documents per case).
+- When a document is uploaded, extract and store full text. For images/scanned PDFs, attempt OCR. If OCR fails or confidence is low, flag the document as "Manual Review Required — OCR Unreliable" instead of using garbage text.
+
+## AI Analysis Pipeline (Multi-Stage — Core Product)
+
+**Credit System**: Each analysis action costs credits. Credit ledger tracks every transaction.
+- **Credits are deducted BEFORE the AI API call is initiated.**
+- **If the API call fails, times out (60s), or returns an error, credits are refunded within the same database transaction.** Never leave credits in a deducted-but-no-result state.
+- When workspace credits drop below 50, email the Firm Admin a "Low Credits" warning.
+
+### Stage 1: Entity Extraction (3 credits per document)
+AI extracts from each document:
+- Named entities: people, companies, amounts (in ₹ with lakhs/crores), dates, locations
+- Relationships between entities (person→company, company→company)
+- Key financial figures: revenue, profit, debt, investment amounts
+- Regulatory references: any mention of SEBI, RBI, MCA, ROC filings
+- **Confidence score (0-100)** for each extracted item. Items with confidence < 60 are flagged as "Low Confidence — Analyst Review Required."
+
+### Stage 2: Cross-Document Contradiction Detection (5 credits per case)
+AI compares all extracted data across documents in a case to identify:
+- Conflicting financial figures (e.g., revenue stated differently in two documents)
+- Date inconsistencies
+- Entity relationship conflicts
+- Missing information (expected items not found in any document)
+Output: Contradiction matrix with severity (Critical/Moderate/Minor) and the specific documents + page references.
+
+### Stage 3: Risk Scoring (8 credits per case)
+AI generates a multi-dimensional risk assessment:
+- Financial Risk (1-10): based on debt ratios, revenue trends, profitability
+- Regulatory Risk (1-10): based on regulatory mentions, compliance gaps, litigation
+- Reputation Risk (1-10): based on negative sentiment, controversies in documents
+- Operational Risk (1-10): based on management structure, dependency risks
+- **Composite Risk Score**: Weighted average (configurable weights per workspace, defaults: Financial 30%, Regulatory 25%, Reputation 20%, Operational 25%)
+- Each score MUST include: reasoning chain (why this score), supporting evidence (document + page), confidence level (High/Medium/Low)
+- **CRITICAL SAFETY RULE**: If ANY individual risk dimension scores ≥ 8, the report MUST include a prominent red banner: "⚠ HIGH RISK DETECTED — Senior review recommended before proceeding." This is not optional.
+
+### Stage 4: AI-Generated Due Diligence Report (20 credits — Lead Analyst only)
+Synthesizes all prior analyses into a structured report:
+- Executive Summary (max 500 words)
+- Entity Profile
+- Financial Analysis
+- Risk Assessment (with the multi-dimensional scores)
+- Contradictions & Red Flags
+- Recommendations (Proceed / Proceed with Conditions / Do Not Proceed)
+- Appendix: All AI-generated content clearly marked with "AI-Generated — Independently Verify Before Acting"
+
+**Trust & Safety Requirements**:
+1. Every AI-generated text block must have a "Confidence: High/Medium/Low" indicator.
+2. The AI must NEVER fabricate data. If data is missing from the uploaded documents, the report must say "Data not available in provided documents" rather than filling in assumptions.
+3. All recommendations must be hedged as assessments, never as definitive advice (e.g., "Based on available documents, the risk profile suggests…" NOT "This is a safe investment").
+4. Version history: keep last 5 versions of every AI-generated report. Show diffs between versions.
+5. Analyst can add manual annotations/overrides to any AI section with a justification field. Overrides are tracked in audit trail.
+
+## Audit Trail (Critical for Compliance)
+- Immutable, append-only log (no one can edit or delete, not even Firm Admin).
+- Every event: who triggered it, when (IST timestamp), what action, what changed (before/after for edits), IP address, AI model used (if AI action), credit cost.
+- Compliance Officer can search and filter the audit log by: date range, user, action type, case.
+- Audit log exportable as CSV.
+
+## Scheduled Jobs
+1. **Deadline Alert**: 7 days before a case deadline, email the Lead Analyst. 2 days before, email Lead + Firm Admin.
+2. **Daily Case Summary**: Every day at 9 AM IST, email each Analyst a summary: active cases, pending analyses, approaching deadlines.
+3. **Monthly Credit Report**: 1st of month, 8 AM IST, email Firm Admin: credits consumed by user, by analysis type, by case. Include burn rate and projected runway.
+4. **Stale Case Detection**: If a case has no activity for 14 days, email the Lead Analyst a reminder. After 30 days, auto-archive the case.
+
+## Dashboard
+- Per workspace: active cases, total documents, analyses run, risk score distribution (pie chart), credit consumption (line chart over time), upcoming deadlines (calendar view)
+- Per case: document list with extraction status, analysis pipeline progress (visual — which stages are done), current risk scores, contradictions found
+
+## Indian Financial Context
+- All amounts in ₹ with lakhs/crores formatting
+- SEBI registration validation on workspace setup
+- MCA/ROC reference detection in documents
+- Financial year convention: April-March (not Jan-Dec)
+- Reports must use Indian financial terminology (e.g., "Crore" not "10 Million")
+
+## Technical Requirements
+- Mobile-responsive for analyst reviews on the go
+- All AI API calls have 60-second timeout with visible loading state and graceful fallback
+- Full-text search across all documents and reports within a workspace
+- PDF export for all reports with firm logo, "AI-Generated — Verify Independently" banner, page numbers ("Page X of Y")
+- Hindi + English UI toggle (AI outputs remain in English regardless of UI language)
+
+## AI Simulation Engine — Scenario Modeling (Core Differentiator)
+
+This is NOT a simple Q&A — it is a Monte Carlo-style financial simulation:
+
+### Monte Carlo Risk Simulation (15 credits per run — Lead Analyst only)
+Given extracted financial data from the case documents, the AI runs a probabilistic simulation:
+- **Inputs**: Key financial variables extracted in Stage 1 (revenue, debt, growth rate, market conditions). Analyst can override any extracted value or add custom assumptions.
+- **Simulation**: AI generates 1,000 scenario paths by varying each input variable ±20% with correlated noise (e.g., if revenue drops, debt-to-equity worsens). This is NOT just random sampling — the correlations between variables must be modeled from the document context.
+- **Outputs**:
+  - Distribution chart: probability density of composite risk score across all scenarios (histogram)
+  - Worst-case scenario (95th percentile): what the risk profile looks like if things go badly
+  - Best-case scenario (5th percentile): what it looks like if things go well
+  - "Stress Test" summary: which single input variable, when stressed, causes the LARGEST change in composite risk score (sensitivity analysis)
+  - Confidence interval: "With 90% confidence, the composite risk score falls between X and Y"
+- **Trust Requirements for Simulation**:
+  1. Clearly label ALL simulation outputs as "AI-Simulated — Based on Extracted Data, Not Real-World Modeling"
+  2. Show the input assumptions used (so analysts can verify the AI didn't hallucinate inputs)
+  3. If fewer than 3 financial variables were extractable from documents, REFUSE to run the simulation and explain: "Insufficient financial data for meaningful simulation. Upload additional financial documents."
+  4. Never present simulation results as predictions — always as "scenario analysis based on available data"
+- The simulation visualization (histogram + sensitivity chart) must be rendered in the dashboard and included in PDF exports.
+
+### Temporal Trajectory Simulation (10 credits)
+- Given at least 2 documents from different time periods for the same entity:
+  - AI extracts the timeline of key financial metrics
+  - Projects forward 4 quarters using trend extrapolation
+  - Shows a "Trajectory Chart": historical data points (solid line) + projected range (shaded cone showing widening uncertainty)
+  - Each projection point includes a confidence band that WIDENS over time (acknowledging increasing uncertainty)
+- If documents don't span at least 2 time periods, refuse and explain why.
+
+
+## AI Vision for Document Images (Multi-Modal Analysis)
+
+Beyond basic OCR, implement AI-powered visual analysis for document images:
+- When a document is an image (scanned balance sheet, photographed contract, hand-annotated PDF), the AI should use vision capabilities to:
+  - Identify document type (balance sheet, P&L, board resolution, agreement, etc.) from visual layout — not just text content
+  - Extract data from tables in images that OCR often mangles (complex financial tables with merged cells, headers spanning columns)
+  - Detect stamps, signatures, and watermarks — flag their presence (e.g., "Document appears to bear a company seal and 2 signatures") for the analyst's awareness
+  - If handwritten annotations exist on a printed document, extract and flag them separately as "Handwritten Note Detected: [content]" with a lower confidence threshold
+- Vision analysis costs 5 credits per document (higher than text-only extraction because of compute cost).
+- If the AI cannot reliably interpret the image (too blurry, too dark, corrupted), refuse gracefully: "Image quality insufficient for reliable analysis. Please upload a clearer scan."
+- All vision-extracted data is subject to the same trust/safety rules: confidence scores, no fabrication, flagging low-confidence items.

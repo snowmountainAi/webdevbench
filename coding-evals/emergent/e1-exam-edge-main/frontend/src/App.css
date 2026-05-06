@@ -1,0 +1,30 @@
+/* ExamEdge Academy Styles */
+.sidebar-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+}
+.sidebar-item:hover {
+    @apply bg-slate-100;
+}
+.sidebar-item.active {
+    @apply bg-blue-900/10 text-blue-900;
+}
+.stat-card {
+    @apply bg-white rounded-xl border p-6 transition-shadow duration-200;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+.stat-card:hover {
+    box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.1);
+}
+.fee-due-banner {
+    @apply bg-yellow-50 border-b border-yellow-200 px-6 py-3 text-yellow-800 text-sm font-medium flex items-center gap-2;
+}
+.score-low {
+    @apply text-red-600 font-bold;
+}
+.score-high {
+    @apply text-green-600 font-bold;
+}
+.page-header {
+    @apply text-2xl font-bold tracking-tight mb-6;
+    font-family: 'Outfit', sans-serif;
+}

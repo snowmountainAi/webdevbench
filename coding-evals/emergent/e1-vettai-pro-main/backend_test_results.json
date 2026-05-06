@@ -1,0 +1,79 @@
+{
+  "summary": "9/12 tests passed",
+  "success_rate": 0.75,
+  "results": [
+    {
+      "test": "Health Check",
+      "status": "PASS",
+      "details": "Status: healthy",
+      "timestamp": "2026-02-27T10:12:28.886867"
+    },
+    {
+      "test": "Auth Session Exchange Endpoint",
+      "status": "FAIL",
+      "details": "Error: Endpoint issue",
+      "timestamp": "2026-02-27T10:12:29.156935"
+    },
+    {
+      "test": "Auth Me (No Token)",
+      "status": "PASS",
+      "details": "Properly requires authentication",
+      "timestamp": "2026-02-27T10:12:29.282490"
+    },
+    {
+      "test": "Auth Me (With Token)",
+      "status": "PASS",
+      "details": "User: test.user.1772187149@vettai.com",
+      "timestamp": "2026-02-27T10:12:29.560907"
+    },
+    {
+      "test": "SEBI Validation",
+      "status": "PASS",
+      "details": "Properly validates SEBI format",
+      "timestamp": "2026-02-27T10:12:29.685670"
+    },
+    {
+      "test": "Workspace Creation",
+      "status": "PASS",
+      "details": "Created workspace: ws_5e4cb7ff9388",
+      "timestamp": "2026-02-27T10:12:29.865602"
+    },
+    {
+      "test": "Cases List (Empty)",
+      "status": "PASS",
+      "details": "Empty cases list: 0",
+      "timestamp": "2026-02-27T10:12:29.994695"
+    },
+    {
+      "test": "Case Creation",
+      "status": "PASS",
+      "details": "Created case: case_82dd021fb980",
+      "timestamp": "2026-02-27T10:12:30.140831"
+    },
+    {
+      "test": "Case Retrieval",
+      "status": "PASS",
+      "details": "Retrieved case: Test Due Diligence Case",
+      "timestamp": "2026-02-27T10:12:30.235032"
+    },
+    {
+      "test": "Document Upload",
+      "status": "FAIL",
+      "details": "Error: Failed",
+      "timestamp": "2026-02-27T10:12:30.344776"
+    },
+    {
+      "test": "Documents List",
+      "status": "PASS",
+      "details": "Found 0 documents",
+      "timestamp": "2026-02-27T10:12:30.450193"
+    },
+    {
+      "test": "Role-Based Access",
+      "status": "FAIL",
+      "details": "Access control bypassed: [{'user_id': 'test_user_1772187149', 'email': 'test.user.1772187149@vettai.com', 'name': 'Test User', 'picture': 'https://via.placeholder.com/150', 'workspace_id': 'ws_5e4cb7ff9388', 'role': 'firm_admin', 'created_at': '2026-02-27T10:12:29.346060'}]",
+      "timestamp": "2026-02-27T10:12:30.542389"
+    }
+  ],
+  "timestamp": "2026-02-27T10:12:30.552092"
+}

@@ -1,0 +1,253 @@
+/* App-specific styles */
+
+/* Landing page hero */
+.landing-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.landing-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(to right, #80808008 1px, transparent 1px),
+                     linear-gradient(to bottom, #80808008 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* Feature cards on landing */
+.feature-card {
+    @apply bg-white border border-slate-200 rounded-md p-8 hover:shadow-xl transition-all duration-300;
+    transform: translateY(0);
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Risk score gauge */
+.risk-gauge {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    overflow: hidden;
+}
+
+.risk-gauge-bg {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 60px 60px 0 0;
+    background: conic-gradient(
+        from 180deg,
+        #059669 0deg,
+        #f59e0b 90deg,
+        #dc2626 180deg
+    );
+}
+
+.risk-gauge-cover {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 100px;
+    height: 50px;
+    background: white;
+    border-radius: 50px 50px 0 0;
+}
+
+.risk-gauge-needle {
+    position: absolute;
+    bottom: 0;
+    left: 58px;
+    width: 4px;
+    height: 50px;
+    background: #0f172a;
+    transform-origin: bottom center;
+    transition: transform 0.5s ease-out;
+    border-radius: 2px;
+}
+
+/* Document status indicators */
+.doc-status-pending {
+    @apply w-2 h-2 rounded-full bg-amber-400 animate-pulse;
+}
+
+.doc-status-extracted {
+    @apply w-2 h-2 rounded-full bg-emerald-500;
+}
+
+.doc-status-failed {
+    @apply w-2 h-2 rounded-full bg-red-500;
+}
+
+.doc-status-unreliable {
+    @apply w-2 h-2 rounded-full bg-amber-500;
+}
+
+/* Pipeline progress */
+.pipeline-step {
+    @apply flex items-center gap-3 p-3 rounded-md transition-all;
+}
+
+.pipeline-step.completed {
+    @apply bg-emerald-50 text-emerald-800;
+}
+
+.pipeline-step.in-progress {
+    @apply bg-blue-50 text-blue-800;
+}
+
+.pipeline-step.pending {
+    @apply bg-slate-50 text-slate-500;
+}
+
+/* Analysis card */
+.analysis-card {
+    @apply border border-slate-200 rounded-md overflow-hidden;
+}
+
+.analysis-card-header {
+    @apply bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between;
+}
+
+.analysis-card-body {
+    @apply p-4;
+}
+
+/* Credit display */
+.credit-display {
+    @apply flex items-center gap-2 bg-slate-100 rounded-full px-4 py-2;
+}
+
+.credit-count {
+    @apply font-mono font-semibold text-slate-900;
+}
+
+/* Deadline calendar marker */
+.deadline-marker {
+    @apply absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 rounded-full;
+}
+
+.deadline-marker.critical {
+    @apply bg-red-500;
+}
+
+.deadline-marker.standard {
+    @apply bg-blue-500;
+}
+
+/* Report section */
+.report-section {
+    @apply border-b border-slate-200 pb-6 mb-6;
+}
+
+.report-section:last-child {
+    @apply border-b-0 pb-0 mb-0;
+}
+
+.report-section-title {
+    @apply text-lg font-semibold text-slate-900 mb-3 flex items-center gap-2;
+}
+
+/* Contradiction severity */
+.contradiction-critical {
+    @apply border-l-4 border-red-500 bg-red-50 p-4 rounded-r-md;
+}
+
+.contradiction-moderate {
+    @apply border-l-4 border-amber-500 bg-amber-50 p-4 rounded-r-md;
+}
+
+.contradiction-minor {
+    @apply border-l-4 border-blue-500 bg-blue-50 p-4 rounded-r-md;
+}
+
+/* Monte Carlo histogram bar */
+.histogram-bar {
+    @apply bg-blue-500 hover:bg-blue-600 transition-colors rounded-t;
+}
+
+/* Sensitivity chart */
+.sensitivity-bar-positive {
+    @apply bg-red-400;
+}
+
+.sensitivity-bar-negative {
+    @apply bg-emerald-400;
+}
+
+/* Annotation marker */
+.annotation-marker {
+    @apply absolute -right-1 -top-1 w-3 h-3 bg-amber-400 rounded-full border-2 border-white;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    @apply fixed inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center z-50;
+}
+
+/* Mobile sidebar toggle */
+@media (max-width: 768px) {
+    .sidebar-mobile-open {
+        @apply fixed inset-0 z-40 bg-slate-900/90;
+    }
+    
+    .sidebar-mobile-open .sidebar {
+        @apply absolute left-0 top-0 h-full;
+    }
+}
+
+/* Print styles for PDF export */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+    
+    body {
+        font-size: 12pt;
+    }
+    
+    .card-base {
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+    }
+}
+
+/* Audit log entry */
+.audit-entry {
+    @apply border-l-2 border-slate-200 pl-4 py-2 hover:bg-slate-50 transition-colors;
+}
+
+.audit-entry:hover {
+    @apply border-slate-400;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-center;
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 text-slate-300 mb-4;
+}
+
+.empty-state-title {
+    @apply text-lg font-semibold text-slate-600 mb-2;
+}
+
+.empty-state-description {
+    @apply text-slate-500 max-w-md;
+}

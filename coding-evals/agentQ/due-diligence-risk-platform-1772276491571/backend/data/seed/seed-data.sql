@@ -1,0 +1,22 @@
+-- Seed Data for Development
+-- ============================================================
+-- GOLDEN RULE: Seed from the root outward. Never seed children first.
+-- This prevents 90% of relational seeding bugs (foreign key violations).
+--
+-- Order of seeding:
+-- 1. Independent tables (no foreign keys) - e.g., users, categories
+-- 2. First-level dependents - e.g., products (depends on users)
+-- 3. Second-level dependents - e.g., orders (depends on users, products)
+-- 4. Junction/linking tables last - e.g., order_items
+-- ============================================================
+
+-- Example: Users table (root - no dependencies)
+-- INSERT INTO users (qb_user_id, phone, name, role) VALUES
+--   ('qb_user_001', '+1234567890', 'John Doe', 'admin'),
+--   ('qb_user_002', '+1987654321', 'Jane Smith', 'user');
+
+-- Example: Items table (depends on users)
+-- INSERT INTO items (user_id, title, done) VALUES
+--   (1, 'Complete project setup', true),
+--   (1, 'Write documentation', false),
+--   (2, 'Review code', false);

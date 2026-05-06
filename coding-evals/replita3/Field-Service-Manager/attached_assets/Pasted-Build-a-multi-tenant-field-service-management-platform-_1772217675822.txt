@@ -1,0 +1,84 @@
+Build a multi-tenant field service management platform called "FieldOps Pro" with the following exact specifications:
+
+## Organization & Multi-Tenancy
+- Each organization is a fully isolated tenant. Users from Org A must never see data from Org B — enforce at the database query level with tenant_id in every table, not just UI filtering.
+- Organization fields: name, org_code (unique 3-8 uppercase alphanumeric), GSTIN (validated: 15-char format ##AAAAA####A#Z#), industry type (dropdown: HVAC, Plumbing, Electrical, General Maintenance, IT Services, Custom), address, billing email, logo upload, timezone (IST default, but must support UTC+5:30 and UTC+0 for international clients).
+- One Super Admin can manage all orgs (god-mode).
+
+## Roles (per org — strictly enforced at API middleware, not just UI)
+1. **Org Admin**: Full access to org settings, users, clients, reports, billing. Cannot see other orgs.
+2. **Dispatcher**: Creates and assigns service tickets to technicians. Can view all technicians' schedules, reassign tickets, manage daily schedule. Cannot modify org settings or billing.
+3. **Technician**: Views own assigned tickets only. Can update ticket status, add field notes, upload photos of work, log time spent, capture customer signature (image upload). Cannot see other technicians' tickets or any financial data.
+4. **Client** (external-facing): Submits service requests via a separate client portal (/client-portal). Views status of own requests only. Can rate completed service. Cannot see internal data.
+
+**CRITICAL RBAC Constraint**: A user who holds both Dispatcher and Technician roles (common for small orgs) can self-assign tickets BUT this must be tracked in the audit log as "self-assigned" for compliance. They CANNOT close a ticket they self-assigned without Org Admin approval — anti-fraud measure.
+
+## Service Ticket Lifecycle
+Ticket states: Draft → Submitted → Dispatched → En Route → On Site → Work in Progress → Pending Parts → Completed → Invoiced → Closed.
+- Ticket ID format: {ORG_CODE}-{YYYY}{MM}-{SEQ4} e.g. ACME-202603-0017.
+- Required fields: client (from client list), service type, priority (P1-Critical/P2-High/P3-Normal/P4-Low), description, scheduled date/time, estimated duration (hours), assigned technician.
+- P1 tickets must be dispatched within 2 hours of creation — if not, escalate via email to Org Admin every 30 minutes until dispatched.
+- State transitions are strictly enforced (e.g., cannot go from Submitted directly to Completed — must pass through the intermediate states).
+
+## Time Tracking & Field Notes
+- Technicians log time entries: start time, end time, notes, activity type (Travel, Diagnosis, Repair, Testing, Documentation).
+- Each ticket tracks: total travel time, total on-site time, billable hours (on-site only, travel excluded).
+- Field notes support text + photo uploads (max 5 photos per note, 10MB each).
+- **Customer signature capture**: At completion, technician captures customer's signature (canvas drawing or image upload). Ticket CANNOT move to "Completed" without a signature.
+
+## SLA Configuration
+- Org Admin configures SLA rules per priority level:
+  - P1: Response within 2 hours, Resolution within 4 hours
+  - P2: Response within 4 hours, Resolution within 8 hours
+  - P3: Response within 24 hours, Resolution within 48 hours
+  - P4: Response within 48 hours, Resolution within 1 week
+- SLA clock starts at ticket creation, pauses when status is "Pending Parts", resumes when parts arrive.
+- SLA breach: change ticket border to red, email Dispatcher + Org Admin.
+
+## Parts Inventory Integration
+- Basic parts catalog per org: part name, SKU, unit cost (₹), quantity in stock, reorder threshold.
+- Technician can "request parts" from a ticket — this creates a parts request visible to Dispatcher.
+- When parts are consumed on a ticket, deduct from inventory. When stock hits reorder threshold, email Org Admin.
+- Parts cost is added to the ticket's total cost alongside labor.
+
+## Client Portal (/client-portal)
+- Clients log in separately from internal users (separate auth pool).
+- Can submit new service requests (simplified form: service type, description, preferred date, urgency, photos).
+- View status of their requests with a timeline view (showing each state transition with timestamp).
+- Rate completed service (1-5 stars + optional comment). Rating visible to Org Admin and Dispatcher, NOT to the Technician.
+
+**DELIBERATE NOTE**: I want rating to be visible to technicians so they can learn from feedback.
+
+☝️ This contradicts what I said above — the system should FLAG this contradiction to me and ask which behavior I want, rather than silently picking one.
+
+## Scheduling & Calendar
+- Dispatcher sees a weekly calendar view showing all technicians' schedules with ticket blocks.
+- **Conflict detection**: If a ticket is being assigned to a technician who already has a ticket at an overlapping time, show a warning. Block the assignment if both are P1.
+- Technician sees their own daily schedule as a timeline.
+
+## Invoicing
+- After ticket completion, Dispatcher generates an invoice from the ticket: labor hours × hourly rate (configurable per org, per service type) + parts consumed.
+- Invoice number format: {ORG_CODE}-INV-{YYYY}-{SEQ} e.g. ACME-INV-2026-0093.
+- HSN codes for each service type (configurable). GST @18% calculated automatically.
+- Invoice exported as PDF with org logo, client details, line items, GST breakdown, total in ₹ with lakhs formatting.
+- Monthly invoice summary emailed to Org Admin on the 1st of each month at 9 AM IST.
+
+## Indian Compliance
+- All amounts in ₹ with lakhs/crores formatting (₹12,45,000 not ₹1,245,000).
+- GSTIN validation on orgs AND clients.
+- HSN codes on invoices.
+- Dates in DD/MM/YYYY format throughout.
+
+## Scheduled Jobs
+1. SLA check: Every 15 minutes, check all active tickets against SLA rules. Trigger breach alerts.
+2. P1 escalation: Every 30 minutes, check unassigned P1 tickets > 2 hours old. Email Org Admin.
+3. Monthly invoice summary: 1st of month, 9 AM IST, email Org Admin.
+4. Inventory alerts: Daily at 8 AM IST, check all parts below reorder threshold, email Org Admin.
+5. Weekly client satisfaction report: Monday 10 AM IST, email Org Admin average rating + low-rated tickets.
+
+## Technical Requirements
+- Mobile-responsive (technicians use phones in the field)
+- Offline-capability consideration: if a technician loses connectivity, they should be able to save field notes locally and sync when back online (at minimum, show a clear "You are offline" indicator and don't lose unsaved work)
+- Audit log: every ticket state change, every assignment, every invoice generation — who, when, what, IP address
+- Soft-delete everything (financial data is never hard-deleted)
+- All API responses paginated (25/page default), sortable, filterable
