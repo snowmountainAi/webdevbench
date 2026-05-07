@@ -1,0 +1,182 @@
+{
+  "brand_identity": {
+    "name": "FieldOps Pro",
+    "archetype": "The Performance Pro (Industrial Precision)",
+    "core_values": ["Reliability", "Speed", "Safety", "Compliance"],
+    "visual_mood": "Tactical, Clean, High-Contrast, Data-First",
+    "emotional_goal": "Command-center focus. The user feels like a pilot or a site supervisor.",
+    "anti_patterns": [
+      "No 'SaaS Blue' as primary action color (too generic)",
+      "No soft, rounded 'cute' UI for internal tools",
+      "No gradient text (keep it legible for field use)",
+      "No hidden actions (everything must be explicit)"
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "display": "text-5xl md:text-6xl font-bold tracking-tight",
+      "h1": "text-3xl md:text-4xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-xl font-semibold",
+      "body_lg": "text-lg leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm text-muted-foreground",
+      "label": "text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+    },
+    "usage_rules": {
+      "currency": "Use 'Manrope' for all currency displays (₹) to ensure alignment.",
+      "ids": "Use 'JetBrains Mono' for Ticket IDs (e.g., #TKT-2024-001) and SKU codes.",
+      "status": "Use Uppercase + Tracking-wider for status labels (e.g., 'PENDING')."
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "hex": "#0F172A",
+        "tailwind": "bg-slate-900 text-white",
+        "description": "Ops Black. Use for primary navigation, headers, and strong structural elements."
+      },
+      "brand": {
+        "hex": "#F59E0B",
+        "tailwind": "bg-amber-500 text-black",
+        "description": "Safety Orange. Use for Primary CTAs, Active States, and Alerts. High visibility."
+      },
+      "secondary": {
+        "hex": "#64748B",
+        "tailwind": "bg-slate-500 text-white",
+        "description": "Industrial Grey. Use for secondary actions and muted text."
+      },
+      "background": {
+        "hex": "#F8FAFC",
+        "tailwind": "bg-slate-50",
+        "description": "Paper White. Main background color."
+      },
+      "surface": {
+        "hex": "#FFFFFF",
+        "tailwind": "bg-white",
+        "description": "Card and container backgrounds."
+      },
+      "success": {
+        "hex": "#10B981",
+        "tailwind": "text-emerald-600 bg-emerald-50",
+        "description": "Compliance Green. Use for 'Completed', 'Paid', 'Verified'."
+      },
+      "error": {
+        "hex": "#EF4444",
+        "tailwind": "text-red-600 bg-red-50",
+        "description": "Critical Red. Use for P1 incidents, SLA breaches, overdue invoices."
+      },
+      "info": {
+        "hex": "#2563EB",
+        "tailwind": "text-blue-600 bg-blue-50",
+        "description": "GST Blue. Use specifically for Tax/Compliance info to distinguish from operational alerts."
+      }
+    },
+    "sla_indicators": {
+      "p1_critical": "bg-red-600",
+      "p2_high": "bg-amber-500",
+      "p3_normal": "bg-blue-500",
+      "p4_low": "bg-slate-400"
+    }
+  },
+  "layout": {
+    "spacing_system": "Tailwind Standard (p-4, p-6, p-8)",
+    "container_strategy": "Fluid with max-w constraints. Max-w-7xl for dashboards.",
+    "grid_strategy": {
+      "dashboard": "grid-cols-1 md:grid-cols-12 gap-6. Use 'Bento' layout.",
+      "mobile": "flex flex-col gap-4. Stack cards vertically."
+    },
+    "z_index": {
+      "modal": 50,
+      "dropdown": 40,
+      "sticky_header": 30,
+      "floating_action": 20
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp corners (rounded-md). font-semibold.",
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm",
+      "brand": "bg-amber-500 text-black hover:bg-amber-600 shadow-sm",
+      "outline": "border-2 border-slate-200 hover:border-slate-900 hover:bg-slate-50 text-slate-900"
+    },
+    "cards": {
+      "admin": "border border-slate-200 bg-white shadow-sm rounded-lg. No massive drop shadows.",
+      "mobile": "border-l-4 border-l-amber-500 bg-white shadow-md rounded-r-lg. (Left border indicates status).",
+      "metric": "p-6 flex flex-col justify-between h-full bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all"
+    },
+    "inputs": {
+      "style": "h-10 bg-white border-slate-300 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 rounded-md",
+      "labels": "text-sm font-medium text-slate-700 mb-1.5 block"
+    },
+    "status_badge": {
+      "style": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border",
+      "variants": {
+        "open": "bg-blue-50 text-blue-700 border-blue-200",
+        "in_progress": "bg-amber-50 text-amber-700 border-amber-200",
+        "resolved": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "closed": "bg-slate-100 text-slate-600 border-slate-200"
+      }
+    },
+    "navigation": {
+      "sidebar": "w-64 bg-slate-900 text-slate-300. Active item: bg-amber-500 text-slate-900 font-bold.",
+      "mobile_bottom": "Fixed bottom-0 w-full bg-white border-t border-slate-200 z-50 flex justify-around p-3 pb-6"
+    }
+  },
+  "assets": {
+    "logo_strategy": "Text-based 'FieldOps' in Manrope Bold. 'Pro' in a smaller Badge next to it.",
+    "images": {
+      "login_hero": {
+        "url": "https://images.unsplash.com/photo-1548088034-2a22735c5e66?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxpbmR1c3RyaWFsJTIwaHZhYyUyMHRlY2huaWNpYW4lMjB3b3JraW5nfGVufDB8fHx8MTc3MjE4MTk3OXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Field Technician working on HVAC unit",
+        "usage": "Split screen login page. Left side image, Right side form."
+      },
+      "dashboard_empty_state": {
+        "url": "https://images.unsplash.com/photo-1661078483043-6a586b684f17?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHw0fHxpbmR1c3RyaWFsJTIwdG9vbHMlMjBhbmQlMjBzcGFyZSUyMHBhcnRzJTIwaW52ZW50b3J5fGVufDB8fHx8MTc3MjE4MTk5OXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Tools organized on table",
+        "usage": "Use when a list (Inventory/Tickets) is empty."
+      },
+      "map_placeholder": {
+        "url": "https://images.unsplash.com/photo-1736117703416-f260ee174bac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxtYXAlMjB3aXRoJTIwbG9jYXRpb24lMjBwaW5zfGVufDB8fHx8MTc3MjE4MTk4MHww&ixlib=rb-4.1.0&q=85",
+        "alt": "City Map View",
+        "usage": "Placeholder for the Map component in Dispatcher view."
+      },
+      "technician_profile": {
+        "url": "https://images.unsplash.com/photo-1602629726749-61bfe80aadca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxpbmR1c3RyaWFsJTIwaHZhYyUyMHRlY2huaWNpYW4lMjB3b3JraW5nfGVufDB8fHx8MTc3MjE4MTk3OXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Technician Profile",
+        "usage": "Default avatar or demo user profile."
+      },
+      "client_portal_hero": {
+        "url": "https://images.pexels.com/photos/8961018/pexels-photo-8961018.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Engineer with Tablet",
+        "usage": "Client portal welcome banner."
+      }
+    }
+  },
+  "compliance_rules": {
+    "currency_format": "Always format money as ₹xx,xx,xxx (Indian Lakhs system).",
+    "date_format": "DD/MM/YYYY (UK/India standard). Never MM/DD/YYYY.",
+    "tax_labels": "Explicitly label 'GSTIN', 'HSN/SAC Code', 'CGST', 'SGST', 'IGST' in invoices.",
+    "time_tracking": "24-hour format (14:30) for logs, 12-hour (2:30 PM) for client-facing displays."
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use sparingly. Only for the 'Floating Action Button' menu on mobile or sticky headers.",
+    "borders": "Use 'Grid Borders' for data tables: 'border-r border-b border-slate-100'.",
+    "shadows": "Use 'shadow-sm' for most elements. 'shadow-lg' only for modals.",
+    "animations": "Button hover: scale-105. Page Load: fade-in-up (0.3s)."
+  },
+  "universal_guidelines": [
+    "Do NOT use gradients for text. It reduces legibility in sunlight (field use).",
+    "All interactive elements must have a 'data-testid'.",
+    "Use 'sonner' for toast notifications.",
+    "Ensure 'Manrope' font is loaded from Google Fonts.",
+    "For Mobile: Bottom Navigation Bar is mandatory for Technicians.",
+    "For Admin: Sidebar Navigation is mandatory.",
+    "Offline Mode: Show a distinct 'Amber' banner when offline."
+  ]
+}

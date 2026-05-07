@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 16% 47%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 43 96% 56%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 43 96% 56%;
+    --chart-1: 43 96% 56%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 221 83% 53%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 215 16% 47%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+  }
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-amber {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 2s infinite;
+}
+
+/* Priority badges */
+.priority-p1 {
+  @apply bg-red-600 text-white;
+}
+
+.priority-p2 {
+  @apply bg-amber-500 text-black;
+}
+
+.priority-p3 {
+  @apply bg-blue-500 text-white;
+}
+
+.priority-p4 {
+  @apply bg-slate-400 text-white;
+}
+
+/* Status badges */
+.status-draft {
+  @apply bg-slate-100 text-slate-600 border-slate-200;
+}
+
+.status-submitted {
+  @apply bg-blue-50 text-blue-700 border-blue-200;
+}
+
+.status-dispatched {
+  @apply bg-cyan-50 text-cyan-700 border-cyan-200;
+}
+
+.status-en-route {
+  @apply bg-violet-50 text-violet-700 border-violet-200;
+}
+
+.status-on-site {
+  @apply bg-amber-50 text-amber-700 border-amber-200;
+}
+
+.status-work-in-progress {
+  @apply bg-orange-50 text-orange-700 border-orange-200;
+}
+
+.status-pending-parts {
+  @apply bg-yellow-50 text-yellow-700 border-yellow-200;
+}
+
+.status-completed {
+  @apply bg-emerald-50 text-emerald-700 border-emerald-200;
+}
+
+.status-invoiced {
+  @apply bg-green-50 text-green-700 border-green-200;
+}
+
+.status-closed {
+  @apply bg-slate-100 text-slate-600 border-slate-200;
+}
+
+/* SLA breach indicator */
+.sla-breached {
+  @apply border-l-4 border-l-red-500 bg-red-50/50;
+}
+
+/* Card styles */
+.card-admin {
+  @apply border border-slate-200 bg-white shadow-sm rounded-lg;
+}
+
+.card-mobile {
+  @apply border-l-4 border-l-amber-500 bg-white shadow-md rounded-r-lg;
+}
+
+.card-metric {
+  @apply p-6 flex flex-col justify-between h-full bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-slate-900 text-white hover:bg-slate-800 shadow-sm font-semibold;
+}
+
+.btn-brand {
+  @apply bg-amber-500 text-black hover:bg-amber-600 shadow-sm font-semibold;
+}
+
+.btn-outline {
+  @apply border-2 border-slate-200 hover:border-slate-900 hover:bg-slate-50 text-slate-900;
+}
+
+/* Sidebar styles */
+.sidebar-nav {
+  @apply w-64 bg-slate-900 text-slate-300 min-h-screen;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-all;
+}
+
+.sidebar-item:hover {
+  @apply bg-slate-800 text-white;
+}
+
+.sidebar-item.active {
+  @apply bg-amber-500 text-slate-900 font-bold;
+}
+
+/* Mobile bottom nav */
+.mobile-nav {
+  @apply fixed bottom-0 left-0 right-0 w-full bg-white border-t border-slate-200 z-50 flex justify-around p-3 pb-6;
+}
+
+/* Offline banner */
+.offline-banner {
+  @apply fixed top-0 left-0 right-0 bg-amber-500 text-black text-center py-2 text-sm font-semibold z-50;
+}
+
+/* Table grid borders */
+.table-grid td {
+  @apply border-r border-b border-slate-100;
+}
+
+.table-grid td:last-child {
+  @apply border-r-0;
+}
+
+/* Ticket ID monospace styling */
+.ticket-id {
+  font-family: 'JetBrains Mono', monospace;
+  @apply text-sm font-medium;
+}
+
+/* Currency formatting */
+.currency {
+  font-family: 'Manrope', sans-serif;
+  @apply font-semibold tabular-nums;
+}
+
+/* Form input styling */
+.form-input {
+  @apply h-10 bg-white border-slate-300 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 rounded-md;
+}
+
+.form-label {
+  @apply text-sm font-medium text-slate-700 mb-1.5 block;
+}
+
+/* Status label uppercase */
+.status-label {
+  @apply text-xs font-semibold uppercase tracking-wider;
+}
+
+/* Glassmorphism for floating elements */
+.glass {
+  @apply bg-white/80 backdrop-blur-xl border border-white/20;
+}
+
+/* Page container */
+.page-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+}
+
+/* Grid bento layout */
+.bento-grid {
+  @apply grid grid-cols-1 md:grid-cols-12 gap-6;
+}
+
+/* Transition utilities */
+.transition-smooth {
+  @apply transition-all duration-200 ease-out;
+}
+
+/* Hide scrollbar on mobile nav */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

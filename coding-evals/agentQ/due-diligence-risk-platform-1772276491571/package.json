@@ -1,0 +1,34 @@
+{
+  "name": "fullstack-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "frontend:dev": "cd frontend && pnpm install && pnpm dev",
+    "frontend:build": "cd frontend && pnpm install && pnpm run build",
+    "frontend:deploy": "npx qb-deploy-frontend",
+    "frontend:lint": "cd frontend && pnpm install && pnpm lint",
+    "backend:dev": "cd backend && deno task dev",
+    "backend:start": "cd backend && deno task start",
+    "backend:deploy": "npx qb-deploy-server && npx qb-deploy-cron-and-comms",
+    "db:migrate": "npx qb-db-migrate",
+    "db:pull": "npx qb-db-pull",
+    "db:seed": "npx qb-db-seed",
+    "deploy:deno-server": "npx qb-deploy-server",
+    "deploy:cron-and-comms": "npx qb-deploy-cron-and-comms",
+    "presetup_libs":"pnpm install && cd frontend && pnpm install && cd backend && deno cache deno.jsonc"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "@neondatabase/serverless": "^1.0.2",
+    "drizzle-orm": "^0.45.1",
+    "drizzle-kit": "https://github.com/IamVNIE/drizzle-orm/releases/download/0.31.8-custom.2/drizzle-kit-0.31.8-custom.2.tgz",
+    "@qwikbuild/qbsdk-db-tools": "https://github.com/snowmountainAi/qbsdk/releases/download/db-tools-v1.0.1/qwikbuild-qbsdk-db-tools-1.0.1.tgz",
+    "@qwikbuild/qbsdk-deployment": "https://github.com/snowmountainAi/qbsdk/releases/download/deployment-v1.0.1/qwikbuild-qbsdk-deployment-1.0.1.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.0.0"
+  }
+}
+

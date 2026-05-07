@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/weekly-update",
+      "schedule": "0 10 * * 6"
+    },
+    {
+      "path": "/api/cron/fee-reminder",
+      "schedule": "0 9 10,20 * *"
+    },
+    {
+      "path": "/api/cron/absence-alert",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/cron/monthly-report",
+      "schedule": "0 8 1 * *"
+    }
+  ]
+}

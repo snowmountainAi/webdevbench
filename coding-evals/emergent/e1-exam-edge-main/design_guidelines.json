@@ -1,0 +1,177 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "ExamEdge Academy",
+      "values": ["Academic Excellence", "Trust", "Growth", "Discipline"],
+      "tone": "Professional, Encouraging, Clear, Functional",
+      "archetype": "The Mentor (Sage + Ruler)"
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "weights": {
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "h4": "text-xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body": "text-base leading-relaxed text-slate-600",
+        "small": "text-sm font-medium text-slate-500",
+        "tiny": "text-xs font-bold uppercase tracking-wider text-slate-400"
+      }
+    },
+    "colors": {
+      "primary": {
+        "DEFAULT": "#1e3a8a",
+        "foreground": "#ffffff",
+        "hover": "#172554",
+        "light": "#3b82f6"
+      },
+      "secondary": {
+        "DEFAULT": "#0ea5e9",
+        "foreground": "#ffffff",
+        "light": "#e0f2fe"
+      },
+      "accent": {
+        "DEFAULT": "#f97316",
+        "foreground": "#ffffff",
+        "light": "#ffedd5"
+      },
+      "background": {
+        "DEFAULT": "#f8fafc",
+        "paper": "#ffffff",
+        "subtle": "#f1f5f9"
+      },
+      "status": {
+        "success": "#22c55e",
+        "warning": "#eab308",
+        "error": "#ef4444",
+        "info": "#3b82f6"
+      },
+      "border": {
+        "DEFAULT": "#e2e8f0",
+        "subtle": "#f1f5f9",
+        "focus": "#1e3a8a"
+      }
+    },
+    "shadows": {
+      "card": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+      "float": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+      "glow": "0 0 15px rgba(30, 58, 138, 0.15)"
+    },
+    "radius": {
+      "card": "0.75rem",
+      "button": "0.5rem",
+      "input": "0.5rem"
+    },
+    "layout": {
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "spacing": {
+        "section": "py-12 md:py-16",
+        "component": "mb-8",
+        "stack": "space-y-4"
+      },
+      "grid": {
+        "dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+        "form": "grid grid-cols-1 md:grid-cols-2 gap-6"
+      }
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-sm",
+      "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+      "ghost": "hover:bg-accent hover:text-accent-foreground",
+      "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive/90"
+    },
+    "cards": {
+      "base": "bg-card text-card-foreground rounded-xl border shadow-sm hover:shadow-md transition-shadow duration-200",
+      "interactive": "cursor-pointer hover:border-primary/50 hover:shadow-lg transition-all duration-300 group"
+    },
+    "inputs": {
+      "base": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "badges": {
+      "success": "bg-green-100 text-green-700 border-green-200",
+      "warning": "bg-yellow-100 text-yellow-700 border-yellow-200",
+      "error": "bg-red-100 text-red-700 border-red-200",
+      "neutral": "bg-slate-100 text-slate-700 border-slate-200"
+    }
+  },
+  "views": {
+    "admin_dashboard": {
+      "layout": "sidebar_layout",
+      "widgets": [
+        "StatsOverview (Total Students, Teachers, Revenue)",
+        "BranchPerformanceChart",
+        "RecentActivitiesList",
+        "FeeCollectionSummary"
+      ]
+    },
+    "teacher_dashboard": {
+      "layout": "sidebar_layout",
+      "widgets": [
+        "MyClassesToday",
+        "PendingAssignments",
+        "QuickAttendanceAction",
+        "RecentAnnouncements"
+      ]
+    },
+    "student_dashboard": {
+      "layout": "mobile_optimized_layout",
+      "widgets": [
+        "MyAttendanceCard",
+        "NextTestCountdown",
+        "RecentScoresChart",
+        "DueAssignmentsList"
+      ]
+    },
+    "parent_dashboard": {
+      "layout": "simple_card_layout",
+      "widgets": [
+        "ChildAttendanceStatus",
+        "LatestTestResult",
+        "FeeDueAlert",
+        "InstituteAnnouncements"
+      ]
+    }
+  },
+  "assets": {
+    "images": {
+      "login_hero": "https://images.pexels.com/photos/7092347/pexels-photo-7092347.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "background_pattern": "https://images.unsplash.com/photo-1677504210148-e39caba87b4f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwM2QlMjBhYnN0cmFjdCUyMHNoYXBlcyUyMGZvciUyMHdlYiUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcyMTc3MDEwfDA&ixlib=rb-4.1.0&q=85",
+      "logo_placeholder": "https://placehold.co/400x100?text=ExamEdge+Academy&font=roboto"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "sets": ["LayoutDashboard", "Users", "GraduationCap", "FileText", "Calendar", "Settings", "LogOut", "Bell", "Menu", "X", "CheckCircle", "AlertCircle", "TrendingUp"]
+    }
+  },
+  "guidelines": {
+    "accessibility": "Ensure text contrast ratio of at least 4.5:1. Use semantic HTML. Support keyboard navigation.",
+    "bilingual": "UI must support dynamic switching between English and Hindi. Ensure layout can handle variable text lengths.",
+    "responsive": "Mobile-first approach for Student/Parent views. Desktop-first for Admin/Teacher dashboards.",
+    "data_visualization": "Use simple bar/line charts for scores. Avoid complex 3D charts. Use color to indicate performance (Red < 40%)."
+  },
+  "universal_guidelines": [
+    "Use 'sonner' for toast notifications.",
+    "All interactive elements must have 'data-testid'.",
+    "Do not use gradients for main backgrounds, use solid colors or subtle patterns.",
+    "Ensure 2-3x padding for 'luxurious' spacing feel.",
+    "Use 'lucide-react' for icons.",
+    "Components must use named exports.",
+    "Pages must use default exports.",
+    "Use Shadcn UI components for complex interactions (Datepicker, Dialog, etc).",
+    "Tailwind CSS for all styling."
+  ]
+}

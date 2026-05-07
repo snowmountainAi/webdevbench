@@ -1,0 +1,135 @@
+{
+  "project_name": "VettAI",
+  "design_philosophy": {
+    "archetype": "Swiss & High-Contrast (Archetype 4) - Adapted for Indian Finance",
+    "emotional_tone": "Authoritative, Precise, Trustworthy, 'No-Nonsense'",
+    "visual_mood": "Data-Dense, High-Contrast, Professional, 'Bloomberg-Lite'",
+    "core_principles": [
+      "Fusion over Imitation: Mix 'Swiss Print' boldness with 'Financial Terminal' density.",
+      "Content is King: Data visibility is paramount. Use whitespace to separate, not decorate.",
+      "Contrast: Use deep navy vs. stark white for hierarchy. Red/Green for risk is non-negotiable.",
+      "Zoom In: Focus on the 'Risk Score'—it is the hero of every page."
+    ]
+  },
+  "typography": {
+    "primary_font": "IBM Plex Sans",
+    "heading_font": "Chivo",
+    "mono_font": "JetBrains Mono",
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-2xl font-semibold tracking-tight",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted-foreground",
+      "tiny": "text-xs uppercase tracking-wider font-medium"
+    },
+    "utility_classes": {
+      "heading_xl": "font-chivo text-5xl font-black tracking-tighter text-slate-900",
+      "heading_lg": "font-chivo text-3xl font-bold tracking-tight text-slate-900",
+      "body_text": "font-plex text-base text-slate-700 leading-relaxed",
+      "data_mono": "font-mono text-sm text-slate-600",
+      "label": "font-plex text-xs font-semibold uppercase tracking-wide text-slate-500"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0f172a",
+        "foreground": "#f8fafc"
+      },
+      "secondary": {
+        "DEFAULT": "#f1f5f9",
+        "foreground": "#0f172a"
+      },
+      "accent": {
+        "DEFAULT": "#3b82f6",
+        "foreground": "#ffffff"
+      },
+      "background": "#ffffff",
+      "foreground": "#0f172a",
+      "muted": {
+        "DEFAULT": "#f8fafc",
+        "foreground": "#64748b"
+      },
+      "border": "#e2e8f0",
+      "risk": {
+        "high": "#dc2626",
+        "medium": "#f59e0b",
+        "low": "#059669"
+      }
+    },
+    "gradients": {
+      "primary": "bg-gradient-to-r from-slate-900 to-slate-800",
+      "risk_high": "bg-gradient-to-br from-red-50 to-red-100 border-red-200",
+      "risk_low": "bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-200"
+    }
+  },
+  "spacing_layout": {
+    "container_padding": "p-4 md:p-8 lg:p-12",
+    "section_spacing": "py-16 md:py-24",
+    "grid_gap": "gap-4 md:gap-6",
+    "border_radius": {
+      "default": "rounded-sm",
+      "card": "rounded-md",
+      "button": "rounded-sm"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm rounded-sm px-6 py-2.5 font-medium transition-all active:scale-[0.98]",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 shadow-sm rounded-sm px-6 py-2.5 font-medium transition-all",
+      "danger": "bg-red-600 text-white hover:bg-red-700 shadow-sm rounded-sm px-6 py-2.5 font-medium transition-all",
+      "ghost": "text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-sm px-4 py-2 transition-all"
+    },
+    "cards": {
+      "base": "bg-white border border-slate-200 rounded-md shadow-sm p-6 hover:shadow-md transition-shadow duration-200",
+      "metric": "bg-white border border-slate-200 rounded-md p-6 flex flex-col justify-between h-full relative overflow-hidden",
+      "interactive": "group cursor-pointer hover:border-blue-500/50 hover:shadow-lg transition-all duration-300"
+    },
+    "inputs": {
+      "default": "flex h-10 w-full rounded-sm border border-slate-300 bg-transparent px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "badges": {
+      "base": "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+      "high_risk": "border-transparent bg-red-100 text-red-800 hover:bg-red-200",
+      "medium_risk": "border-transparent bg-amber-100 text-amber-800 hover:bg-amber-200",
+      "low_risk": "border-transparent bg-emerald-100 text-emerald-800 hover:bg-emerald-200",
+      "neutral": "border-transparent bg-slate-100 text-slate-800 hover:bg-slate-200"
+    }
+  },
+  "visual_enhancers": {
+    "scanning_beam": "absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50 blur-sm animate-scan",
+    "glass_panel": "bg-white/80 backdrop-blur-md border border-white/20 shadow-lg",
+    "grid_background": "bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]",
+    "noise_texture": "before:fixed before:inset-0 before:z-50 before:h-full before:w-full before:bg-[url('https://grainy-gradients.vercel.app/noise.svg')] before:opacity-[0.03] before:pointer-events-none"
+  },
+  "layout_strategies": {
+    "landing_page": {
+      "type": "Swiss Grid",
+      "structure": "Asymmetrical grid with large typography and negative space.",
+      "hero_section": "Split layout: Left heavy text (H1 Chivo), Right abstract 3D/Image."
+    },
+    "dashboard": {
+      "type": "Bento Grid (High Density)",
+      "sidebar": "Fixed left, dark mode (slate-900) for contrast.",
+      "main_area": "Light mode (slate-50), card-based layout.",
+      "grid_cols": "grid-cols-1 md:grid-cols-12 gap-6"
+    }
+  },
+  "image_assets": {
+    "landing_hero": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "analyst_working": "https://images.pexels.com/photos/8353793/pexels-photo-8353793.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "office_meeting": "https://images.pexels.com/photos/7710123/pexels-photo-7710123.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "abstract_bg": "https://images.unsplash.com/photo-1767477665602-ab4e96be7701?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRpZ2l0YWwlMjBuZXR3b3JrJTIwY29ubmVjdGlvbiUyMGJsdWUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MjE4NjIxN3ww&ixlib=rb-4.1.0&q=85"
+  },
+  "universal_guidelines": [
+    "Always use 'data-testid' for interactive elements.",
+    "Do not use generic 'Inter' font for headings; stick to 'Chivo'.",
+    "Ensure high contrast for text (APCA standards).",
+    "Use 'sonner' for toast notifications.",
+    "Prioritize 'Shadcn' components but customize them to match the 'Sharp/Professional' aesthetic (rounded-sm).",
+    "No full-screen gradients. Use subtle noise or grid patterns.",
+    "Mobile responsiveness is critical: Stack grids on mobile (grid-cols-1)."
+  ],
+  "instructions_to_main_agent": "You are building a high-stakes financial tool. Accuracy and clarity are your gods. Do not make it look like a toy. Use the provided colors and fonts strictly. Implement the 'Scanning Beam' effect on the AI Analysis page to show activity. Use the 'Bento Grid' for the Dashboard Overview."
+}

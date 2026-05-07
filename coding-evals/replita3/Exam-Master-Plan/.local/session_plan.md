@@ -1,0 +1,223 @@
+# Objective
+Build ExamEdge Academy - a complete coaching institute management system with 4 roles (Admin, Teacher, Student, Parent), 3 branches (Kothrud, Hinjewadi, Wakad), attendance tracking, assignment management, test scores, fee management, doubt forums, leaderboard, announcements, bilingual support (English/Hindi), DD/MM/YYYY dates, and SMS notifications.
+
+# Tasks
+
+### T001: Database Schema & Storage Layer
+- **Blocked By**: []
+- **Details**:
+  - Define complete Drizzle schema in `shared/schema.ts` with ALL tables:
+    - `users` table is already defined in `shared/models/auth.ts` (Replit Auth) - DO NOT redefine it
+    - Export everything from `shared/models/auth.ts` in `shared/schema.ts` via `export * from "./models/auth"`
+    - `profiles` - extends auth users with role (admin/teacher/student/parent), branchId, language preference (en/hi)
+    - `branches` - id, name (Kothrud, Hinjewadi, Wakad)
+    - `batches` - id, name, branchId, examType (JEE/NEET)
+    - `student_batches` - studentId, batchId (many-to-many)
+    - `parent_student` - parentId, studentId (link parent to child)
+    - `attendance` - id, studentId, batchId, date, status (present/absent), markedBy
+    - `subjects` - id, name, batchId
+    - `assignments` - id, title, description, subjectId, batchId, teacherId, filePath, createdAt
+    - `assignment_submissions` - id, assignmentId, studentId, filePath, submittedAt
+    - `tests` - id, name, subjectId, batchId, totalMarks, date
+    - `test_scores` - id, testId, studentId, score
+    - `doubts` - id, title, question, subjectId, studentId, createdAt
+    - `doubt_replies` - id, doubtId, userId, reply, createdAt
+    - `fee_plans` - id, examType, planType (monthly/yearly), amount
+    - `fee_records` - id, studentId, month, year, amount, dueDate, paidDate, status (paid/unpaid/overdue)
+    - `announcements` - id, title, content, branchId (nullable for all), batchId (nullable for all), createdBy, createdAt
+    - `sms_logs` - id, parentId, message, type, sentAt
+  - Create insert schemas and types for all tables using drizzle-zod
+  - Create `server/db.ts` (already done)
+  - Update `server/storage.ts` with DatabaseStorage implementing IStorage interface with ALL CRUD methods
+  - Run `npm run db:push` to push schema
+  - Seed database with branches (Kothrud, Hinjewadi, Wakad), fee plans, sample batches, subjects
+  - Files: `shared/schema.ts`, `server/storage.ts`, `server/db.ts`
+  - Acceptance: All tables created, schema pushed, seed data inserted
+
+### T002: Backend API Routes
+- **Blocked By**: [T001]
+- **Details**:
+  - Set up auth in `server/routes.ts` - import and wire setupAuth, registerAuthRoutes, registerObjectStorageRoutes
+  - The `server/index.ts` calls `registerRoutes(httpServer, app)` which receives the httpServer and express app
+  - Inside registerRoutes, call `await setupAuth(app)` and `registerAuthRoutes(app)` BEFORE other routes
+  - Also call `registerObjectStorageRoutes(app)` for file uploads
+  - Implement ALL API endpoints prefixed with /api:
+    - Profile management: GET/POST /api/profile (get/create user profile with role assignment)
+    - Admin routes (protected, admin-only):
+      - GET /api/admin/dashboard - branch-wise attendance averages, fee collection stats
+      - CRUD /api/admin/students - manage students
+      - CRUD /api/admin/teachers - manage teachers
+      - POST /api/admin/assign-batch - assign student/teacher to batch
+      - GET /api/admin/fee-report - monthly fee report
+    - Teacher routes:
+      - GET /api/teacher/batches - get teacher's batches (branch-scoped)
+      - POST /api/attendance - mark attendance for batch
+      - GET /api/attendance/:batchId - get attendance for batch
+      - CRUD /api/assignments - manage assignments
+      - GET /api/assignments/:id/submissions - view submissions
+      - CRUD /api/tests - manage tests
+      - POST /api/test-scores - enter scores
+    - Student routes:
+      - GET /api/student/attendance - own attendance
+      - GET /api/student/assignments - assignments for their batches
+      - POST /api/student/submissions - submit assignment
+      - GET /api/student/scores - own test scores
+      - CRUD /api/doubts - ask/view doubts
+      - POST /api/doubts/:id/replies - reply to doubt
+    - Parent routes:
+      - GET /api/parent/child - child's info
+      - GET /api/parent/attendance - child's attendance
+      - GET /api/parent/scores - child's scores
+    - Common routes:
+      - GET /api/leaderboard - top 10 students across all branches
+      - GET /api/announcements - filtered by branch/batch
+    - Fee routes:
+      - GET /api/fees/:studentId - fee records
+      - POST /api/fees/mark-paid - mark fee as paid
+  - Use isAuthenticated middleware on all /api routes except auth routes
+  - Use storage interface for all DB operations
+  - Files: `server/routes.ts`
+  - Acceptance: All endpoints working, proper auth middleware, proper role-based access
+
+### T003: Frontend - Landing Page, Auth & Layout
+- **Blocked By**: []
+- **Details**:
+  - Update `client/src/index.css` colors to an education-themed palette (blues, warm accents)
+  - Create stunning landing page at `client/src/pages/landing.tsx`:
+    - Hero section with ExamEdge Academy branding
+    - Features showcase (attendance, assignments, scores, etc.)
+    - Login button linking to /api/login
+    - "Powered by ExamEdge Academy" footer
+  - Create app layout with sidebar at `client/src/components/app-sidebar.tsx`:
+    - Role-based navigation items
+    - User profile display with avatar
+    - Language toggle (EN/HI)
+    - Logout button
+  - Create `client/src/components/app-layout.tsx` wrapping SidebarProvider
+  - Create `client/src/lib/i18n.ts` with translation strings for English and Hindi
+  - Create `client/src/hooks/use-language.ts` for language context
+  - Create `client/src/lib/date-utils.ts` for DD/MM/YYYY formatting
+  - Update `client/src/App.tsx` with routing for all pages, auth-gating
+  - Files: `client/src/index.css`, `client/src/pages/landing.tsx`, `client/src/components/app-sidebar.tsx`, `client/src/components/app-layout.tsx`, `client/src/App.tsx`, `client/src/lib/i18n.ts`, `client/src/hooks/use-language.ts`, `client/src/lib/date-utils.ts`
+  - Acceptance: Beautiful landing page, working auth flow, sidebar with role-based nav, language toggle
+
+### T004: Frontend - Admin Dashboard & Management
+- **Blocked By**: [T001]
+- **Details**:
+  - Create `client/src/pages/admin/dashboard.tsx`:
+    - Branch-wise attendance average cards
+    - Fee collection summary (total collected, outstanding)
+    - Upcoming test schedule
+    - Quick stats (total students, teachers, branches)
+  - Create `client/src/pages/admin/students.tsx`:
+    - List students with filters (branch, batch, exam type)
+    - Add/edit/remove student dialog
+    - Assign to branch and batch
+    - Fee status badges
+  - Create `client/src/pages/admin/teachers.tsx`:
+    - List teachers with branch filter
+    - Add/edit/remove teacher dialog
+    - Assign to branch and batches
+  - Create `client/src/pages/admin/fees.tsx`:
+    - Monthly fee report view
+    - Branch-wise breakdown
+    - Mark payment dialog
+    - Export functionality
+  - Create `client/src/pages/admin/announcements.tsx`:
+    - Create announcement with branch/batch targeting
+    - List existing announcements
+  - All pages must use tanstack query, show loading states, support Hindi/English
+  - Files: `client/src/pages/admin/dashboard.tsx`, `client/src/pages/admin/students.tsx`, `client/src/pages/admin/teachers.tsx`, `client/src/pages/admin/fees.tsx`, `client/src/pages/admin/announcements.tsx`
+  - Acceptance: Complete admin panel with all management features
+
+### T005: Frontend - Teacher Pages
+- **Blocked By**: [T001]
+- **Details**:
+  - Create `client/src/pages/teacher/dashboard.tsx`:
+    - Today's classes/batches
+    - Quick attendance marking
+    - Leaderboard top 10
+    - Recent announcements
+  - Create `client/src/pages/teacher/attendance.tsx`:
+    - Select batch → show student list → mark present/absent
+    - Calendar view of past attendance
+    - Batch-scoped (only own branch)
+  - Create `client/src/pages/teacher/assignments.tsx`:
+    - Create assignment with file upload (PDF/image)
+    - View existing assignments
+    - See submission status per student
+  - Create `client/src/pages/teacher/tests.tsx`:
+    - Create test (name, subject, batch, total marks, date)
+    - Enter scores for students
+    - View past test results
+  - Create `client/src/pages/teacher/doubts.tsx`:
+    - View doubts from students in their batches
+    - Reply to doubts
+  - Files: `client/src/pages/teacher/dashboard.tsx`, `client/src/pages/teacher/attendance.tsx`, `client/src/pages/teacher/assignments.tsx`, `client/src/pages/teacher/tests.tsx`, `client/src/pages/teacher/doubts.tsx`
+  - Acceptance: Complete teacher interface with attendance, assignments, tests, doubts
+
+### T006: Frontend - Student & Parent Pages
+- **Blocked By**: [T001]
+- **Details**:
+  - Create `client/src/pages/student/dashboard.tsx`:
+    - Attendance percentage card
+    - Recent test scores
+    - Pending assignments
+    - Leaderboard top 10
+    - Fee status with yellow banner if overdue
+    - Recent announcements
+  - Create `client/src/pages/student/attendance.tsx`:
+    - Calendar view of own attendance
+    - Attendance percentage
+  - Create `client/src/pages/student/assignments.tsx`:
+    - List assignments for their batches
+    - Download assignment files
+    - Upload submission (PDF)
+    - Submission status
+  - Create `client/src/pages/student/scores.tsx`:
+    - Test scores table with percentage
+    - Red highlight for <40%
+  - Create `client/src/pages/student/doubts.tsx`:
+    - Ask new doubt (select subject)
+    - View own doubts and replies
+    - Q&A thread view
+  - Create `client/src/pages/parent/dashboard.tsx`:
+    - Child's attendance percentage
+    - Child's recent test scores (red flag for <40%)
+    - Fee status
+    - Leaderboard
+    - Announcements
+    - NO access to doubt forum
+  - Files: `client/src/pages/student/dashboard.tsx`, `client/src/pages/student/attendance.tsx`, `client/src/pages/student/assignments.tsx`, `client/src/pages/student/scores.tsx`, `client/src/pages/student/doubts.tsx`, `client/src/pages/parent/dashboard.tsx`
+  - Acceptance: Complete student and parent views with all features
+
+### T007: Profile Setup & Role Assignment Page
+- **Blocked By**: [T001]
+- **Details**:
+  - Create `client/src/pages/profile-setup.tsx`:
+    - After first login, user must set up their profile
+    - Select role (admin requires a code, teacher/student/parent open)
+    - For students: select branch, join batches
+    - For teachers: select branch
+    - For parents: link to child's student account
+    - Language preference selection
+  - This page is shown when user has no profile yet
+  - Files: `client/src/pages/profile-setup.tsx`
+  - Acceptance: Working profile setup flow for all roles
+
+### T008: Leaderboard & Announcements Components
+- **Blocked By**: [T001]
+- **Details**:
+  - Create `client/src/components/leaderboard.tsx`:
+    - Top 10 students by average test score across ALL branches
+    - Show rank, name, branch, average score
+    - Teachers can see names/scores but NOT click into profiles of other-branch students
+  - Create `client/src/components/announcements-feed.tsx`:
+    - List announcements filtered by user's branch/batch
+    - Show date (DD/MM/YYYY format), title, content
+    - Admin can see all, others see relevant ones
+  - Create `client/src/components/fee-banner.tsx`:
+    - Yellow warning banner for students with overdue fees
+    - Shows on student dashboard
+  - Files: `client/src/components/leaderboard.tsx`, `client/src/components/announcements-feed.tsx`, `client/src/components/fee-banner.tsx`
+  - Acceptance: Reusable components working across all dashboards
