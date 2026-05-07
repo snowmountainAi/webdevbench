@@ -2,6 +2,10 @@
 
 ## From Vibe Coding to Production: Evaluating AI App-Building Platforms as Virtual Software Agencies
 
+- [Arxiv](https://arxiv.org/abs/2605.04637)
+- [Website](https://webdevbench.com)
+- [Github](https://github.com/snowmountainAi/webdevbench)
+
 SWE-WebDev-Bench is a benchmark designed to evaluate vibe coding platforms - systems that generate full-stack applications from natural language - not just as code generators, but as end-to-end software agencies.
 
 Unlike traditional benchmarks that focus on code correctness, SWE-WebDev-Bench evaluates whether platforms can:
